@@ -23,6 +23,7 @@ Tests: `pip install -r requirements-dev.txt`, then `python -m pytest`.
 | File | Purpose |
 | --- | --- |
 | `matcher.py` | Matching engine and explanations |
+| `cancellation.py` | Add-on: updates a plan when a driver cancels |
 | `dataset.py` | Reads and validates the employee JSON |
 | `history.py` | Saves confirmed days to `history.json` |
 | `app.py` | Streamlit interface |
@@ -30,6 +31,11 @@ Tests: `pip install -r requirements-dev.txt`, then `python -m pytest`.
 | `tests/` | Automated tests |
 
 ## Matching rules
+
+In short: nobody gets a car that is full, arrives at the wrong time, or goes too far out of its way. Then we carry as
+many people as possible, with the least extra driving.
+
+In full:
 
 Each rule only decides between arrangements that tie on every rule above it.
 
@@ -46,6 +52,23 @@ out** in the app (`take_turns=True` in code) moves rule 5 above rule 3. It never
 
 Every car uses its shortest pickup order; between equally short orders, the one with less in-car distance.
 Arrival is a direct comparison of the driver's fixed time with the passenger's window. Pickup times are not calculated.
+
+## When a driver cancels
+
+On the **Cars** tab, open **A driver has cancelled** and choose the driver. The app shows who loses a seat, changes
+car or gains a seat, and which drivers get a new route. Nothing changes until you approve. The hard rules stay the
+same, and these goals come before the usual order:
+
+1. Seats are protected: everyone riding with another driver still travels, though they may change car.
+2. Most passengers carried.
+3. As many people as possible stay in their current car.
+4. The cancelled driver's passengers come before people who had no seat anyway.
+
+Protecting seats can mean carrying fewer people than rebuilding the whole plan would.
+
+If the day was already confirmed, approving also updates its saved record, and undoing restores it. Approved
+cancellations last only while the browser session is open; `history.json` stores totals, not the plan itself.
+Normal daily matching is unaffected.
 
 ## How it works
 

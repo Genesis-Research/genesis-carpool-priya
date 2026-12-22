@@ -1,4 +1,5 @@
 """Runs the real Streamlit script without a browser."""
+import json
 import shutil
 from pathlib import Path
 
@@ -11,7 +12,7 @@ ROOT = Path(__file__).parent.parent
 @pytest.fixture
 def app(tmp_path):
     # Work on a copy so tests never touch the real history.json.
-    for name in ("app.py", "matcher.py", "dataset.py", "history.py", "employees.json", "sample_employees.json"):
+    for name in ("app.py", "matcher.py", "cancellation.py", "dataset.py", "history.py", "employees.json", "sample_employees.json"):
         shutil.copy(ROOT / name, tmp_path)
     at = AppTest.from_file(str(tmp_path / "app.py"), default_timeout=60).run()
     at.folder = tmp_path
@@ -63,3 +64,71 @@ def test_damaged_history_does_not_break_the_app(app):
     (app.folder / "history.json").write_text("{oops")
     ok(app.run())
     assert app.warning
+
+
+def pick_cancelled(app, driver_id):
+    return ok(next(s for s in app.selectbox if s.key == "cancel_pick").set_value(driver_id).run())
+
+
+def press(app, start):
+    return ok(next(b for b in app.button if b.label.startswith(start)).click().run())
+
+
+def text(app):
+    return "\n".join(m.value for m in app.markdown)
+
+
+def saved(app):
+    return next(iter(json.loads((app.folder / "history.json").read_text()).values()))
+
+
+def test_cancel_is_previewed_then_applied_then_undone(app):
+    pick_cancelled(app, "D02")
+    assert "18 → 15" in text(app) and "Ananya (P04), was with Meera" in text(app)
+    assert app.metric[0].value == "18 of 22"  # not applied yet
+
+    press(app, "Approve plan without Meera")
+    assert app.metric[0].value == "15 of 22"
+    assert app.metric[3].value == "7 of 7"
+    assert ":red[**Cancelled**]" in text(app)
+    assert "Was riding with Meera, who cancelled." in text(app)
+    assert not (app.folder / "history.json").exists()  # the day was never confirmed
+    ok(next(s for s in app.selectbox if s.label == "Passenger").set_value("P03").run())
+    ok(app.toggle[0].set_value(True).run())
+
+    pick_cancelled(app, "D08")
+    press(app, "Approve plan without Kavya")
+    assert app.metric[3].value == "6 of 6"
+    press(app, "Undo all cancellations")
+    assert app.metric[0].value == "18 of 22"
+
+
+def test_cancel_updates_a_day_that_was_already_confirmed(app):
+    press(app, "Confirm")
+    assert "D02:Meera" in saved(app)["drivers"]
+    pick_cancelled(app, "D02")
+    assert "D02:Meera" in saved(app)["drivers"]  # a preview saves nothing
+    press(app, "Approve plan without Meera")
+    assert "D02:Meera" not in saved(app)["drivers"]
+    assert "P04:Ananya" in saved(app)["unmatched"]
+    press(app, "Undo all cancellations")
+    assert "D02:Meera" in saved(app)["drivers"]
+
+
+def test_cancel_leaves_a_day_saved_with_other_inputs_alone(app):
+    press(app, "Confirm")
+    before = saved(app)
+    ok(app.multiselect[0].set_value(["D01"]).run())
+    pick_cancelled(app, "D02")
+    press(app, "Approve plan without Meera")
+    assert saved(app) == before
+    assert "different inputs" in app.success[0].value
+
+
+def test_changing_inputs_after_a_cancellation_warns(app):
+    pick_cancelled(app, "D02")
+    press(app, "Approve plan without Meera")
+    ok(app.multiselect[0].set_value(["P01"]).run())
+    assert "not applied here" in app.warning[0].value
+    ok(app.multiselect[0].set_value([]).run())
+    assert app.metric[0].value == "15 of 22"
