@@ -1,0 +1,17 @@
+{
+  "routes": [
+    {
+      "driver_id": "D1",
+      "pickup_order": [
+        "P2",
+        "P1"
+      ],
+      "fares_paise": {
+        "D1": 4534,
+        "P2": 2933,
+        "P1": 533
+      }
+    }
+  ],
+  "unmatched_passenger_ids": []
+}

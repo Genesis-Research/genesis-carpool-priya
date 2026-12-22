@@ -1,0 +1,62 @@
+{
+  "name": "J01",
+  "office": {
+    "name": "Genesis Pune (fictional office)",
+    "location": {
+      "x": 10,
+      "y": 0
+    }
+  },
+  "employees": [
+    {
+      "id": "D1",
+      "name": "D1",
+      "area": "Test grid",
+      "location": {
+        "x": 0,
+        "y": 0
+      },
+      "role": "driver",
+      "passenger_seats": 1,
+      "arrival_time": "09:30",
+      "max_detour_km": 0
+    },
+    {
+      "id": "D2",
+      "name": "D2",
+      "area": "Test grid",
+      "location": {
+        "x": 0,
+        "y": 2
+      },
+      "role": "driver",
+      "passenger_seats": 1,
+      "arrival_time": "10:00",
+      "max_detour_km": 0
+    },
+    {
+      "id": "P1",
+      "name": "P1",
+      "area": "Test grid",
+      "location": {
+        "x": 5,
+        "y": 0
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:30",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P2",
+      "name": "P2",
+      "area": "Test grid",
+      "location": {
+        "x": 6,
+        "y": 0
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:30",
+      "arrival_latest": "09:30"
+    }
+  ]
+}
