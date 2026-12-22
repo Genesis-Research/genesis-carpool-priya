@@ -172,7 +172,7 @@ def _best_order(office, driver, pax):
     return best
 
 
-def solve_optimal(dataset, required=()):
+def solve_optimal(dataset, required=(), pinned=None):
     """Exact: max passengers matched, tie-break min total detour.
     `required`: passenger ids that must be matched (used for the keep_ride re-plan policy)."""
     office = dataset["office"]["location"]
@@ -180,11 +180,14 @@ def solve_optimal(dataset, required=()):
     pids = sorted(passengers)
     bit = {pid: 1 << i for i, pid in enumerate(pids)}
 
+    if pinned:  # (driver_id, passenger_id): that passenger must ride with that driver
+        required = list(required) + [pinned[1]]
     options = {}
     for did, d in drivers.items():
         elig = [
             p for p in passengers.values()
             if window_ok(d, p) and detour(office, d, [p]) <= d["max_detour_km"]
+            and not (pinned and p["id"] == pinned[1] and did != pinned[0])
         ]
         opts = [(0, 0, ())]
         for k in range(1, min(d["passenger_seats"], len(elig)) + 1):

@@ -1,0 +1,126 @@
+{
+  "category": "cancel_moves_passenger_to_other_car",
+  "detail": "cancel D1: P2 moved D2 -> D3 (decision: everyone keeps their car)",
+  "sick": "D1",
+  "before": {
+    "D1": [
+      "P4"
+    ],
+    "D2": [
+      "P1",
+      "P2"
+    ],
+    "D3": [
+      "P3"
+    ]
+  },
+  "after": {
+    "D2": [
+      "P1",
+      "P4"
+    ],
+    "D3": [
+      "P3",
+      "P2"
+    ]
+  },
+  "dataset": {
+    "name": "fuzz-dense",
+    "office": {
+      "name": "O",
+      "location": {
+        "x": 0,
+        "y": 3
+      }
+    },
+    "employees": [
+      {
+        "id": "D1",
+        "name": "Drv1",
+        "area": "A",
+        "location": {
+          "x": 2,
+          "y": 0
+        },
+        "role": "driver",
+        "passenger_seats": 2,
+        "arrival_time": "09:15",
+        "max_detour_km": 6
+      },
+      {
+        "id": "P2",
+        "name": "Pax2",
+        "area": "A",
+        "location": {
+          "x": 4,
+          "y": 2
+        },
+        "role": "passenger",
+        "arrival_earliest": "08:45",
+        "arrival_latest": "09:15"
+      },
+      {
+        "id": "P1",
+        "name": "Pax1",
+        "area": "A",
+        "location": {
+          "x": 4,
+          "y": 1
+        },
+        "role": "passenger",
+        "arrival_earliest": "08:45",
+        "arrival_latest": "09:15"
+      },
+      {
+        "id": "P3",
+        "name": "Pax3",
+        "area": "A",
+        "location": {
+          "x": 4,
+          "y": 4
+        },
+        "role": "passenger",
+        "arrival_earliest": "08:45",
+        "arrival_latest": "09:15"
+      },
+      {
+        "id": "D2",
+        "name": "Drv2",
+        "area": "A",
+        "location": {
+          "x": 4,
+          "y": 0
+        },
+        "role": "driver",
+        "passenger_seats": 3,
+        "arrival_time": "09:15",
+        "max_detour_km": 2
+      },
+      {
+        "id": "D3",
+        "name": "Drv3",
+        "area": "A",
+        "location": {
+          "x": 4,
+          "y": 3
+        },
+        "role": "driver",
+        "passenger_seats": 2,
+        "arrival_time": "09:00",
+        "max_detour_km": 5
+      },
+      {
+        "id": "P4",
+        "name": "Pax4",
+        "area": "A",
+        "location": {
+          "x": 0,
+          "y": 0
+        },
+        "role": "passenger",
+        "arrival_earliest": "09:15",
+        "arrival_latest": "09:30"
+      }
+    ]
+  }
+}

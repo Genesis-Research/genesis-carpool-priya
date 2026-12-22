@@ -295,25 +295,67 @@ Automated in `qa/test_replan.py`. QA's own checker is proven by tests that feed 
 
 ## 3H. Test run against the app (22 Dec 2026, branch `qa/test-suite`, app commit `ab32a94`)
 
-Run via `qa/app_adapter.py`, which calls the app's own `generate_carpools`, `cancel_driver` and `route_fares`. **59 of 60 pass, 1 defect.**
+**How it was tested:**
+- **Black-box:** `qa/app_adapter.py` drives the app's own `generate_carpools`, `cancel_driver` and `route_fares`.
+- **Differential fuzzing:** `qa/fuzz_app.py` ran about **5,000 random datasets** (sparse and dense), comparing every output with QA's independent oracle. That covered about 5,000 cancellations and 2,000 two-driver cancellations.
+- **Hostile input files:** 35 of them.
+- **Scale stress:** large cars and dense neighbourhoods.
+- **UI:** headless Streamlit sessions (`qa/test_ui.py`).
 
-| Area | Result |
+**Result:** 64 automated tests, **58 pass, 6 fail**. The 6 failures come from **4 defects**, plus 1 minor finding.
+
+### What is solid (no defect found)
+
+| Area | Evidence |
 |---|---|
-| Daily plan, main data | ✅ **Optimal**: 18 matched, 8 km detour, 0 rule violations. (A different but equally good plan from QA's: P07 unmatched instead of P14) |
-| Fares, main data | ✅ Every route exact to the paisa. Total ₹656.00 |
-| Edge cases F01–F22, fares FA01–FA08 | ✅ All pass, including leftover paise by ID order and zero-distance legs |
-| Determinism, shuffled input, 300 employees (5.3 s), missing file | ✅ |
-| D02 cancelled (customer demo) | ✅ 15 matched. P03, P04, P05 unmatched. No other car changes. D02 has no route |
-| Cancel D02 then D08; each driver cancelled in turn; passenger ID rejected | ✅ |
-| Re-plan fixtures R01–R12 (reorder to fit, greedy trap, limits) | ✅ |
-| **R13: vacant seat, stranded passenger doesn't fit** | ❌ **DEFECT** (below) |
+| Daily plan: hard rules, **max passengers, min detour** | 5,000 random datasets, 0 violations, always optimal. Main data: 18 / 8 km |
+| Reported numbers (detour, route km, summary) | Always match QA's independent calculation |
+| Fares | Exact to the paisa everywhere. Leftover paise in ID order. Zero legs. ₹656.00 on main data |
+| "Why unmatched" codes **and the numbers quoted in them** | All correct (no_driver_in_window / no_reachable_driver / outcompeted, "from 18 to 17") |
+| "Why not this driver?" answers and numbers | All correct |
+| "What would let more people travel" suggestions | Never bogus, never missing, numbers right |
+| Fairness history + "take turns" mode | Never carries fewer people. Best-experience mode keeps min detour |
+| Order of employees in the file, repeat runs | Same plan every time |
+| Cancellation: protected seats, cancelled driver has no route, 2 cancellations in a row, fares after cancel | Correct |
+| Bad input files | All 35 handled: clear message naming the employee and field, no crash |
+| D02 demo | 15 matched. P03, P04, P05 unmatched. Nothing else changes ✅ |
 
-**DEFECT QA-01: freed seat given to a previously unmatched passenger** (Severity: Medium. Breaks the Product decision in AC28.)
-- **Steps:** `qa/fixtures/replan/R13_*`. Driver S carries P1, D2 is empty, P_WAIT was unmatched. Cancel S.
-- **Expected:** P1 can't fit D2 (detour 8 > 0), so the seat **stays empty**. P1 and P_WAIT are both unmatched.
-- **Actual:** D2 picks up **P_WAIT**.
-- **Cause:** `cancellation.py` ranks "cancelled driver's passengers come before people who had no seat anyway" as a *goal* (preference). The decision needs it to be a *rule*: in the re-plan, only seated or displaced passengers are eligible.
-- **Main data:** not triggered on the supplied dataset (no cancellation frees a seat that a previously unmatched passenger fits), so the D02 demo is unaffected.
+### Defects
+
+**QA-02 [HIGH]: a cancelled driver silently comes back after any sidebar change.**
+- **Steps (UI):** cancel D02 and approve (15 of 22). Then mark **any** person "Not travelling" (e.g. P12, who had no seat anyway), or switch the fairness mode.
+- **Expected:** D02 stays cancelled. The plan is updated for the new absence.
+- **Actual:** the original plan returns. **D02 (who is sick) is shown driving P05, P04, P03**, and the screen shows "18 of 21". Only a yellow warning appears. Changing the setting back restores the cancellation.
+- **Why it matters:** this breaks the requirement "the cancelled driver must have no route". A late "I'm not coming" from anyone undoes the cancellation.
+- **Test:** `qa/test_ui.py` (2 tests).
+
+**QA-03 [MEDIUM, conflicts with a Product decision]: a cancellation moves passengers to other cars.**
+- **Found by fuzzing.** Repro: `qa/fixtures/replan/R14_*` (7 people).
+- **Steps:** before the cancellation, D1 has P2, D2 has P3, and D3 has P1. Cancel D2.
+- **Expected (decision: everyone keeps their car):** P1 stays in D3. P3 unmatched.
+- **Actual:** the app moves **P1 from D3 to D1**, so that P3 can take D3. One more person is carried, but P1's car changes at the last minute.
+- **Also:** the UI tells the organiser "Everyone riding with another driver keeps a seat, **though some may change car**". `cancellation.py` ranks "carry more people" above "nobody moves car".
+- **Main data:** not triggered when a single driver is cancelled.
+- **Action:** Product to choose. Either keep the decision (Engineering makes "nobody changes car" a rule, and the caption changes), or accept moves (QA switches to `CARPOOL_REPLAN_POLICY=keep_ride`).
+- **Tests:** `test_replan` R14 and `test_ui`.
+
+**QA-04 [MEDIUM]: some 30-person datasets take minutes, or are refused.**
+- **Steps:** `qa/fixtures/F23_dense_neighbourhood.json`. 5 drivers with 4 seats, 25 passengers living within 4 km of each other, generous windows.
+- **Expected:** a plan within seconds. The brief says the app must load other datasets in the same format.
+- **Actual:**
+  - more than 2 minutes: the plan alone takes about 75 s, and then each unmatched passenger's explanation re-solves the whole problem.
+  - With 6-seat cars and an 8 km detour, it **refuses**: "Too many possible passenger groups…".
+- **Cause:** every possible passenger group is listed per car, then solved goal by goal. The detour and extra-travel goals take about 30 s each.
+- **Main data:** fine (0.3 s).
+- **Test:** `test_app_blackbox` TC42.
+
+**QA-01 [LOW, downgraded]: a freed seat can go to a previously unmatched passenger.**
+- **Repro:** R13.
+- **Why it's Low:** fuzzing shows this **can't happen from the app's own plan**. The app's plan is always optimal, so no healthy car has a free seat that a waiting passenger fits. It only appears when the starting plan wasn't made by the app.
+
+**Minor:** IDs that differ only by a trailing space (`"D01"` and `"D01 "`) are accepted as two different people.
+
+**Open question (not a defect):** leftover paise go to `P10` before `P9` (plain text order). This is consistent with QA's assumption in question 8.
 
 ## 4. How to run
 
@@ -343,6 +385,10 @@ python3 qa/oracle.py employees.json --previous before.json --sick D08   # best p
 CARPOOL_CMD="python3 qa/app_adapter.py {input}" \
 CARPOOL_REPLAN_CMD="python3 qa/app_adapter.py {input} --previous {previous} --sick {sick}" \
 python3 -m unittest discover -s qa -v
+
+# 5c. Aggressive differential fuzzing of the app engine (N datasets, random seed)
+python3 qa/fuzz_app.py 2000 7          # smallest repro per defect -> qa/fuzz_findings/
+python3 -m unittest qa.test_ui -v       # headless UI regression tests (needs streamlit)
 
 # 6. Sick driver black-box tests: app gets the dataset, the previous plan and the cancelled IDs.
 #    {sick} is ALL drivers cancelled so far (e.g. "D02,D08" for a second cancellation).

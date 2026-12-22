@@ -237,6 +237,17 @@ REPLAN_FIXTURES = {
            pax("P1", 5, 14), pax("P_WAIT", 5, 10)),
         plan({"S": ["P1"], "D2": []}, unmatched=["P_WAIT"]), ["S"],
         {"rehomed": 0, "must_not_match": ["P1", "P_WAIT"], "pickup_order": {"D2": []}}),
+    # Found by qa/fuzz_app.py (defect QA-03). Cancelling D2 strands P3. P3 fits D3 only if D3's
+    # own passenger P1 is moved to D1. Decision "everyone keeps their car" => P1 stays in D3,
+    # P3 unmatched. The app moves P1 (D3 -> D1) to carry one more person.
+    "R14_fuzz_no_moving_people_between_cars": (
+        {"name": "R14", "office": {"name": "O", "location": {"x": 6, "y": 6}}, "employees": [
+            drv("D1", 5, 2, seats=2, at="09:15", det=4), drv("D2", 3, 0, seats=2, at="09:15", det=1),
+            drv("D3", 4, 4, seats=1, at="09:15", det=7),
+            pax("P1", 6, 5, "08:45", "09:15"), pax("P2", 5, 0, "08:30", "09:30"),
+            pax("P3", 4, 1, "08:30", "09:30"), pax("P4", 0, 5, "08:30", "09:30")]},
+        plan({"D1": ["P2"], "D2": ["P3"], "D3": ["P1"]}, unmatched=["P4"]), ["D2"],
+        {"rehomed": 0, "must_not_match": ["P3"], "pickup_order": {"D1": ["P2"], "D3": ["P1"]}}),
 }
 
 
@@ -264,6 +275,16 @@ def large_random(n_drivers=60, n_pax=240, seed=42):
             "employees": emps}
 
 
+def dense_neighbourhood(seed=3):
+    """30 people like the brief, but living within 4 km of each other with 4-seat cars
+    (defect QA-04: the app takes > 2 minutes)."""
+    rnd = random.Random(seed)
+    emps = [drv(f"D{i:02}", rnd.randint(0, 4), rnd.randint(0, 4), seats=4, at="09:30", det=6) for i in range(5)]
+    emps += [pax(f"P{i:02}", rnd.randint(0, 4), rnd.randint(0, 4), "09:00", "10:00") for i in range(25)]
+    return {"name": "Dense neighbourhood", "office": {"name": "O", "location": {"x": 9, "y": 9}},
+            "employees": emps}
+
+
 def write_all():
     out = os.path.join(HERE, "fixtures")
     os.makedirs(out, exist_ok=True)
@@ -276,6 +297,8 @@ def write_all():
         json.dump(main_dataset_variants(main), f, indent=2)
     with open(os.path.join(out, "F22_large_random.json"), "w") as f:
         json.dump(large_random(), f, indent=2)
+    with open(os.path.join(out, "F23_dense_neighbourhood.json"), "w") as f:
+        json.dump(dense_neighbourhood(), f, indent=2)
     rdir = os.path.join(out, "replan")
     os.makedirs(rdir, exist_ok=True)
     for name, (data, before, sick, exp) in REPLAN_FIXTURES.items():
@@ -285,7 +308,7 @@ def write_all():
             json.dump(before, f, indent=2)
         with open(os.path.join(rdir, f"{name}.sick.txt"), "w") as f:
             f.write(",".join(sick) + "\n")
-    print(f"wrote {len(FIXTURES) + 2} fixtures to {out} and {len(REPLAN_FIXTURES)} re-plan fixtures to {rdir}")
+    print(f"wrote {len(FIXTURES) + 3} fixtures to {out} and {len(REPLAN_FIXTURES)} re-plan fixtures to {rdir}")
 
 
 if __name__ == "__main__":

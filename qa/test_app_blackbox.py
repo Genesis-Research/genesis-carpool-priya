@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from carpool_qa import load, metrics, never_matchable, solve_optimal, validate, validate_fares  # noqa: E402
-from fixtures import FIXTURES, large_random, main_dataset_variants  # noqa: E402
+from fixtures import FIXTURES, dense_neighbourhood, large_random, main_dataset_variants  # noqa: E402
 
 CMD = os.environ.get("CARPOOL_CMD")
 REQUIRE_OPTIMAL = os.environ.get("CARPOOL_REQUIRE_OPTIMAL", "1") != "0"
@@ -164,6 +164,16 @@ class ScaleAndRobustness(unittest.TestCase):
         self.assertEqual(validate(data, res), [])
         print(f"\n[large 300 employees] {metrics(data, res)} in {elapsed:.2f}s")
         self.assertLess(elapsed, TIMEOUT_S)
+
+    def test_TC42_dense_30_person_neighbourhood_fast(self):
+        """Same size as the brief (30 people) but everyone lives close together, 4-seat cars."""
+        data = dense_neighbourhood()
+        try:
+            res, elapsed = run_app(data)
+        except subprocess.TimeoutExpired:
+            self.fail(f"app did not answer within {TIMEOUT_S:.0f}s for a 30-person dataset (QA-04)")
+        self.assertEqual(validate(data, res), [])
+        print(f"\n[dense 30 people] {metrics(data, res)} in {elapsed:.1f}s")
 
     def test_TC41_missing_file_fails_cleanly(self):
         cmd = CMD.replace("{input}", "/nonexistent/nope.json").replace("{output}", "/tmp/_carpool_unused.json")

@@ -1,0 +1,377 @@
+{
+  "name": "Dense neighbourhood",
+  "office": {
+    "name": "O",
+    "location": {
+      "x": 9,
+      "y": 9
+    }
+  },
+  "employees": [
+    {
+      "id": "D00",
+      "name": "D00",
+      "area": "T",
+      "location": {
+        "x": 1,
+        "y": 4
+      },
+      "role": "driver",
+      "passenger_seats": 4,
+      "arrival_time": "09:30",
+      "max_detour_km": 6
+    },
+    {
+      "id": "D01",
+      "name": "D01",
+      "area": "T",
+      "location": {
+        "x": 4,
+        "y": 1
+      },
+      "role": "driver",
+      "passenger_seats": 4,
+      "arrival_time": "09:30",
+      "max_detour_km": 6
+    },
+    {
+      "id": "D02",
+      "name": "D02",
+      "area": "T",
+      "location": {
+        "x": 2,
+        "y": 4
+      },
+      "role": "driver",
+      "passenger_seats": 4,
+      "arrival_time": "09:30",
+      "max_detour_km": 6
+    },
+    {
+      "id": "D03",
+      "name": "D03",
+      "area": "T",
+      "location": {
+        "x": 3,
+        "y": 4
+      },
+      "role": "driver",
+      "passenger_seats": 4,
+      "arrival_time": "09:30",
+      "max_detour_km": 6
+    },
+    {
+      "id": "D04",
+      "name": "D04",
+      "area": "T",
+      "location": {
+        "x": 0,
+        "y": 4
+      },
+      "role": "driver",
+      "passenger_seats": 4,
+      "arrival_time": "09:30",
+      "max_detour_km": 6
+    },
+    {
+      "id": "P00",
+      "name": "P00",
+      "area": "T",
+      "location": {
+        "x": 0,
+        "y": 3
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P01",
+      "name": "P01",
+      "area": "T",
+      "location": {
+        "x": 2,
+        "y": 4
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P02",
+      "name": "P02",
+      "area": "T",
+      "location": {
+        "x": 1,
+        "y": 1
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P03",
+      "name": "P03",
+      "area": "T",
+      "location": {
+        "x": 3,
+        "y": 4
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P04",
+      "name": "P04",
+      "area": "T",
+      "location": {
+        "x": 4,
+        "y": 3
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P05",
+      "name": "P05",
+      "area": "T",
+      "location": {
+        "x": 3,
+        "y": 1
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P06",
+      "name": "P06",
+      "area": "T",
+      "location": {
+        "x": 1,
+        "y": 1
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P07",
+      "name": "P07",
+      "area": "T",
+      "location": {
+        "x": 4,
+        "y": 3
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P08",
+      "name": "P08",
+      "area": "T",
+      "location": {
+        "x": 0,
+        "y": 0
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P09",
+      "name": "P09",
+      "area": "T",
+      "location": {
+        "x": 1,
+        "y": 4
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P10",
+      "name": "P10",
+      "area": "T",
+      "location": {
+        "x": 0,
+        "y": 2
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P11",
+      "name": "P11",
+      "area": "T",
+      "location": {
+        "x": 0,
+        "y": 2
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P12",
+      "name": "P12",
+      "area": "T",
+      "location": {
+        "x": 3,
+        "y": 4
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P13",
+      "name": "P13",
+      "area": "T",
+      "location": {
+        "x": 3,
+        "y": 3
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P14",
+      "name": "P14",
+      "area": "T",
+      "location": {
+        "x": 3,
+        "y": 4
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P15",
+      "name": "P15",
+      "area": "T",
+      "location": {
+        "x": 3,
+        "y": 1
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P16",
+      "name": "P16",
+      "area": "T",
+      "location": {
+        "x": 2,
+        "y": 0
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P17",
+      "name": "P17",
+      "area": "T",
+      "location": {
+        "x": 0,
+        "y": 1
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P18",
+      "name": "P18",
+      "area": "T",
+      "location": {
+        "x": 3,
+        "y": 1
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P19",
+      "name": "P19",
+      "area": "T",
+      "location": {
+        "x": 2,
+        "y": 3
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P20",
+      "name": "P20",
+      "area": "T",
+      "location": {
+        "x": 2,
+        "y": 3
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P21",
+      "name": "P21",
+      "area": "T",
+      "location": {
+        "x": 4,
+        "y": 3
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P22",
+      "name": "P22",
+      "area": "T",
+      "location": {
+        "x": 4,
+        "y": 2
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P23",
+      "name": "P23",
+      "area": "T",
+      "location": {
+        "x": 4,
+        "y": 4
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P24",
+      "name": "P24",
+      "area": "T",
+      "location": {
+        "x": 3,
+        "y": 4
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    }
+  ]
+}
