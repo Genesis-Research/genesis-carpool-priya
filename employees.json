@@ -1,0 +1,380 @@
+{
+  "name": "Main Pune dataset",
+  "office": {
+    "name": "Genesis Pune (fictional office)",
+    "location": {
+      "x": 10,
+      "y": 10
+    }
+  },
+  "employees": [
+    {
+      "id": "D01",
+      "name": "Aarav",
+      "area": "Baner",
+      "location": {
+        "x": 2,
+        "y": 10
+      },
+      "role": "driver",
+      "passenger_seats": 3,
+      "arrival_time": "09:30",
+      "max_detour_km": 4
+    },
+    {
+      "id": "D02",
+      "name": "Meera",
+      "area": "Wakad",
+      "location": {
+        "x": 1,
+        "y": 14
+      },
+      "role": "driver",
+      "passenger_seats": 3,
+      "arrival_time": "09:30",
+      "max_detour_km": 4
+    },
+    {
+      "id": "D03",
+      "name": "Nikhil",
+      "area": "Kothrud",
+      "location": {
+        "x": 7,
+        "y": 2
+      },
+      "role": "driver",
+      "passenger_seats": 2,
+      "arrival_time": "09:00",
+      "max_detour_km": 2
+    },
+    {
+      "id": "D04",
+      "name": "Priya",
+      "area": "Viman Nagar",
+      "location": {
+        "x": 16,
+        "y": 11
+      },
+      "role": "driver",
+      "passenger_seats": 3,
+      "arrival_time": "10:00",
+      "max_detour_km": 4
+    },
+    {
+      "id": "D05",
+      "name": "Rohan",
+      "area": "Hadapsar",
+      "location": {
+        "x": 16,
+        "y": 5
+      },
+      "role": "driver",
+      "passenger_seats": 2,
+      "arrival_time": "09:30",
+      "max_detour_km": 4
+    },
+    {
+      "id": "D06",
+      "name": "Sneha",
+      "area": "Kalyani Nagar",
+      "location": {
+        "x": 13,
+        "y": 10
+      },
+      "role": "driver",
+      "passenger_seats": 3,
+      "arrival_time": "09:00",
+      "max_detour_km": 2
+    },
+    {
+      "id": "D07",
+      "name": "Aditya",
+      "area": "Pimpri",
+      "location": {
+        "x": 4,
+        "y": 18
+      },
+      "role": "driver",
+      "passenger_seats": 3,
+      "arrival_time": "10:00",
+      "max_detour_km": 4
+    },
+    {
+      "id": "D08",
+      "name": "Kavya",
+      "area": "Aundh",
+      "location": {
+        "x": 5,
+        "y": 12
+      },
+      "role": "driver",
+      "passenger_seats": 2,
+      "arrival_time": "09:30",
+      "max_detour_km": 2
+    },
+    {
+      "id": "P01",
+      "name": "Ishaan",
+      "area": "Baner",
+      "location": {
+        "x": 4,
+        "y": 10
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:15",
+      "arrival_latest": "09:45"
+    },
+    {
+      "id": "P02",
+      "name": "Diya",
+      "area": "Pashan",
+      "location": {
+        "x": 6,
+        "y": 9
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:15",
+      "arrival_latest": "09:30"
+    },
+    {
+      "id": "P03",
+      "name": "Arjun",
+      "area": "Balewadi",
+      "location": {
+        "x": 3,
+        "y": 12
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:30",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P04",
+      "name": "Ananya",
+      "area": "Wakad",
+      "location": {
+        "x": 3,
+        "y": 14
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:15",
+      "arrival_latest": "09:45"
+    },
+    {
+      "id": "P05",
+      "name": "Vihaan",
+      "area": "Tathawade",
+      "location": {
+        "x": 2,
+        "y": 15
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:30",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P06",
+      "name": "Riya",
+      "area": "Aundh",
+      "location": {
+        "x": 7,
+        "y": 12
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:30",
+      "arrival_latest": "09:30"
+    },
+    {
+      "id": "P07",
+      "name": "Kabir",
+      "area": "Kothrud",
+      "location": {
+        "x": 8,
+        "y": 4
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:45",
+      "arrival_latest": "09:15"
+    },
+    {
+      "id": "P08",
+      "name": "Sara",
+      "area": "Karve Nagar",
+      "location": {
+        "x": 9,
+        "y": 6
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:45",
+      "arrival_latest": "09:00"
+    },
+    {
+      "id": "P09",
+      "name": "Om",
+      "area": "Deccan",
+      "location": {
+        "x": 10,
+        "y": 7
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "09:30"
+    },
+    {
+      "id": "P10",
+      "name": "Aditi",
+      "area": "Viman Nagar",
+      "location": {
+        "x": 15,
+        "y": 11
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:45",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P11",
+      "name": "Yash",
+      "area": "Wadgaon Sheri",
+      "location": {
+        "x": 13,
+        "y": 12
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:30",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P12",
+      "name": "Ira",
+      "area": "Kharadi",
+      "location": {
+        "x": 17,
+        "y": 10
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:45",
+      "arrival_latest": "10:15"
+    },
+    {
+      "id": "P13",
+      "name": "Dev",
+      "area": "Hadapsar",
+      "location": {
+        "x": 15,
+        "y": 6
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:15",
+      "arrival_latest": "09:45"
+    },
+    {
+      "id": "P14",
+      "name": "Maya",
+      "area": "Magarpatta",
+      "location": {
+        "x": 13,
+        "y": 7
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:30",
+      "arrival_latest": "09:45"
+    },
+    {
+      "id": "P15",
+      "name": "Neil",
+      "area": "Koregaon Park",
+      "location": {
+        "x": 12,
+        "y": 9
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "09:30"
+    },
+    {
+      "id": "P16",
+      "name": "Tara",
+      "area": "Kalyani Nagar",
+      "location": {
+        "x": 12,
+        "y": 10
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:45",
+      "arrival_latest": "09:15"
+    },
+    {
+      "id": "P17",
+      "name": "Sahil",
+      "area": "Yerawada",
+      "location": {
+        "x": 11,
+        "y": 12
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "09:15"
+    },
+    {
+      "id": "P18",
+      "name": "Naina",
+      "area": "Pimpri",
+      "location": {
+        "x": 5,
+        "y": 16
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:45",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P19",
+      "name": "Siddharth",
+      "area": "Dapodi",
+      "location": {
+        "x": 7,
+        "y": 15
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:30",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P20",
+      "name": "Avni",
+      "area": "Aundh",
+      "location": {
+        "x": 6,
+        "y": 12
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:15",
+      "arrival_latest": "09:45"
+    },
+    {
+      "id": "P21",
+      "name": "Parth",
+      "area": "Undri",
+      "location": {
+        "x": 19,
+        "y": 1
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "09:00"
+    },
+    {
+      "id": "P22",
+      "name": "Zoya",
+      "area": "Khadki",
+      "location": {
+        "x": 9,
+        "y": 13
+      },
+      "role": "passenger",
+      "arrival_earliest": "10:00",
+      "arrival_latest": "10:15"
+    }
+  ]
+}

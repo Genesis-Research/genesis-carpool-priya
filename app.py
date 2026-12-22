@@ -1,0 +1,285 @@
+"""Genesis Carpool: Streamlit interface. The matching logic is in matcher.py."""
+import json
+from datetime import date
+from pathlib import Path
+
+import altair as alt
+import pandas as pd
+import streamlit as st
+
+from dataset import normalize_dataset, validate_dataset
+from history import History
+from matcher import MatchingError, driver_options, generate_carpools, improvements, split_roles, why_not
+
+HERE = Path(__file__).parent
+SOURCES = {"Pune dataset": "employees.json", "Small sample": "sample_employees.json"}
+COLOURS = ["#1f6f8b", "#d1495b", "#66a182", "#8d5a97", "#e08e2b", "#3d5a99", "#7a6a53", "#c2569b"]
+
+st.set_page_config(page_title="Genesis Carpool", layout="wide")
+history = History(HERE / "history.json")
+
+
+@st.cache_data(show_spinner="Finding the best arrangement…")
+def solve(data, past, seed, take_turns):
+    return generate_carpools(data, past, seed, take_turns)
+
+
+@st.cache_data(show_spinner=False)
+def explain(data, result, driver_id, passenger_id, past, seed, take_turns):
+    return why_not(data, result, driver_id, passenger_id, past, seed, take_turns)
+
+
+@st.cache_data(show_spinner="Trying changes driver by driver…")
+def suggest(data, summary):
+    return improvements(data, summary)
+
+
+def plural(n, word):
+    return f"{n} {word}" if n == 1 else f"{n} {word}s"
+
+
+def draw_map(data, result, only=None):
+    """Routes on the grid. Each leg is drawn along x, then along y."""
+    people = {e["id"]: e for e in data["employees"]}
+    office = data["office"]
+    lines, points = [], []
+    shown = [r for r in result["routes"] if only in (None, r["driver_id"])]
+    for r in shown:
+        stops = [people[r["driver_id"]]] + [people[p] for p in r["pickup_order"]]
+        places = [s["location"] for s in stops] + [office]
+        step = 0
+        for a, b in zip(places, places[1:]):
+            for x, y in ((a["x"], a["y"]), (b["x"], a["y"]), (b["x"], b["y"])):
+                lines.append({"Driver": r["driver_name"], "x": x, "y": y, "step": step})
+                step += 1
+        for n, s in enumerate(stops):
+            points.append({"Driver": r["driver_name"], "x": s["location"]["x"], "y": s["location"]["y"],
+                           "Label": s["name"] if n == 0 else f"{n}. {s['name']}",
+                           "Type": "Driver" if n == 0 else "Passenger", "Area": s["locality"]})
+    left_out = [{"x": people[p]["location"]["x"], "y": people[p]["location"]["y"],
+                 "Label": people[p]["name"], "Type": "Unmatched", "Area": people[p]["locality"]}
+                for p in result["unmatched_passenger_ids"]]
+
+    everyone = [e["location"] for e in data["employees"]] + [office]
+    def axis(k):
+        values = [p[k] for p in everyone]
+        return alt.Scale(domain=[min(values) - 1, max(values) + 2], nice=False)
+    x = alt.X("x:Q", title="Grid x (km)", scale=axis("x"))
+    y = alt.Y("y:Q", title="Grid y (km)", scale=axis("y"))
+    names = [r["driver_name"] for r in result["routes"]]
+    colour = alt.Color("Driver:N", title="Car", scale=alt.Scale(
+        domain=names, range=[COLOURS[i % len(COLOURS)] for i in range(len(names))]))
+    tip = ["Label:N", "Type:N", "Area:N"]
+
+    layers = []
+    if lines:
+        layers.append(alt.Chart(pd.DataFrame(lines)).mark_line(strokeWidth=3, opacity=0.65).encode(
+            x=x, y=y, color=colour, detail="Driver:N", order="step:Q"))
+        stops = alt.Chart(pd.DataFrame(points))
+        layers.append(stops.mark_point(filled=True, size=130, opacity=1).encode(
+            x=x, y=y, color=colour, tooltip=tip, shape=alt.Shape("Type:N", title="Stop", scale=alt.Scale(
+                domain=["Driver", "Passenger"], range=["square", "circle"]))))
+        layers.append(stops.mark_text(dy=-13, fontSize=12, color="#24323a").encode(x=x, y=y, text="Label:N"))
+    if left_out and only is None:
+        missing = alt.Chart(pd.DataFrame(left_out))
+        layers.append(missing.mark_point(shape="cross", size=110, filled=True, color="#6b7780").encode(
+            x=x, y=y, tooltip=tip))
+        layers.append(missing.mark_text(dy=16, fontSize=12, fontStyle="italic", color="#56626a").encode(
+            x=x, y=y, text="Label:N"))
+    hub = alt.Chart(pd.DataFrame([{"x": office["x"], "y": office["y"], "Label": "Office"}]))
+    layers.append(hub.mark_point(shape="diamond", filled=True, size=380, color="#15232b", opacity=1).encode(x=x, y=y))
+    layers.append(hub.mark_text(dy=22, fontSize=13, fontWeight="bold", color="#15232b").encode(x=x, y=y, text="Label:N"))
+    return alt.layer(*layers).properties(height=620)
+
+
+# ------------------------------------------------------------------ inputs
+
+with st.sidebar:
+    st.header("Today's inputs")
+    source = st.radio("Employee data", [*SOURCES, "Upload a file"])
+    raw = None
+    if source == "Upload a file":
+        upload = st.file_uploader("Employee JSON", type=["json"])
+        if upload:
+            raw = upload.getvalue()
+    else:
+        raw = (HERE / SOURCES[source]).read_bytes()
+
+st.title("Genesis Carpool")
+
+if raw is None:
+    st.info("Upload an employee JSON file in the sidebar to begin.")
+    st.stop()
+try:
+    everyone = normalize_dataset(json.loads(raw.decode("utf-8-sig")))
+except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+    st.error(f"This file is not valid JSON: {exc}")
+    st.stop()
+problems = validate_dataset(everyone)
+if problems:
+    st.error("Please fix these problems in the file:\n\n" + "\n".join(f"- {p}" for p in problems))
+    st.stop()
+
+names = {e["id"]: e["name"] for e in everyone["employees"]}
+def label(pid):
+    return f"{names[pid]} ({pid})"
+
+with st.sidebar:
+    day = st.date_input("Travel date", date.today())
+    away = st.multiselect("Not travelling on this date", list(names), format_func=label, key=f"away-{source}")
+    take_turns = st.radio(
+        "When not everyone fits", [False, True],
+        format_func=lambda x: "Take turns being left out" if x else "Best overall experience",
+        help="Best overall experience picks the least detour and extra travel. "
+             "Taking turns seats people left out on earlier confirmed days first, which can add detour. "
+             "Both always carry the most passengers possible.")
+
+data = {**everyone, "employees": [e for e in everyone["employees"] if e["id"] not in away]}
+drivers, passengers = split_roles(data)
+people = {e["id"]: e for e in data["employees"]}
+
+try:
+    past = history.totals(data, day)
+except (ValueError, KeyError, TypeError, AttributeError):
+    st.warning("history.json can't be read, so earlier days are ignored. Clear history on the Fairness tab to fix this.")
+    past = {"days": 0}
+try:
+    result = solve(data, past, str(day), take_turns)
+except MatchingError as exc:
+    st.error(str(exc))
+    st.stop()
+
+# ------------------------------------------------------------------ results
+
+summary = result["summary"]
+a, b, c, d = st.columns(4)
+a.metric("Passengers on time", f"{summary['accommodated']} of {summary['passengers']}")
+b.metric("Total detour", f"{summary['total_detour_km']} km")
+c.metric("Extra travel per passenger", f"{summary['extra_km'] / max(summary['accommodated'], 1):.1f} km",
+         help="How much further a passenger travels on average than going straight to the office.")
+d.metric("Drivers with passengers", f"{sum(bool(r['pickup_order']) for r in result['routes'])} of {summary['drivers']}")
+
+cars, map_tab, why, fairness, raw_tab = st.tabs(["Cars", "Map", "Why this result?", "Fairness", "Employee data"])
+
+with cars:
+    if not drivers:
+        st.info("No drivers are travelling on this date, so nobody can be matched.")
+    columns = st.columns(2)
+    for i, r in enumerate(result["routes"]):
+        with columns[i % 2].container(border=True):
+            st.markdown(f"**{label(r['driver_id'])}** · {people[r['driver_id']]['locality']}")
+            stops = [f"{people[p]['name']} ({people[p]['locality']})" for p in r["pickup_order"]]
+            st.markdown(" → ".join(stops + ["**Office**"]) if stops else "Drives alone, straight to the office")
+            st.caption(f"Arrives {r['arrival_time']} · {len(stops)} of {plural(r['available_seats'], 'seat')} used · "
+                       f"{r['route_distance_km']} km route · detour {r['detour_km']} of {r['max_detour_km']} km allowed")
+
+    st.subheader("Unmatched passengers")
+    if result["unmatched_passenger_ids"]:
+        for pid in result["unmatched_passenger_ids"]:
+            st.markdown(f"**{label(pid)}** · {people[pid]['locality']}  \n{result['unmatched_reasons'][pid]['text']}")
+    else:
+        st.success("Everyone has a seat." if passengers else "No passengers are travelling on this date.")
+
+    if result["unmatched_passenger_ids"] and drivers and st.toggle("Show what would let more people travel"):
+        ideas = suggest(data, summary)
+        if ideas:
+            st.table(pd.DataFrame([{"If": i["change"], "Passengers carried": f"{i['carried']} of {summary['passengers']}",
+                                    "Total detour": f"{i['total_detour_km']} km"} for i in ideas]).set_index("If"))
+        else:
+            st.write("No single driver offering one more seat or 2 km more detour would help. "
+                     "Another driver, or a wider arrival window, is needed.")
+
+    st.divider()
+    left, right = st.columns(2)
+    left.download_button(
+        "Download arrangement (JSON)",
+        json.dumps({"routes": [{"driver_id": r["driver_id"], "pickup_order": r["pickup_order"]}
+                               for r in result["routes"]],
+                    "unmatched_passenger_ids": result["unmatched_passenger_ids"]}, indent=2),
+        file_name=f"carpool_{day}.json", mime="application/json")
+    if right.button(f"Confirm arrangement for {day:%d %b %Y}", type="primary",
+                    help="Saves this day so later days can balance detours and missed rides."):
+        try:
+            history.confirm(day, data, result)
+            st.success("Saved. It will count towards fairness from the next travel date.")
+        except (ValueError, OSError) as exc:
+            st.error(f"Not saved: {exc}")
+
+with map_tab:
+    pick = st.selectbox("Show", [None] + [r["driver_id"] for r in result["routes"]],
+                        format_func=lambda x: "All cars" if x is None else label(x))
+    st.altair_chart(draw_map(data, result, pick))
+    st.caption("Grid coordinates, not real roads. Numbers show pickup order; grey crosses are unmatched passengers.")
+
+with why:
+    if passengers and drivers:
+        pid = st.selectbox("Passenger", [p["id"] for p in passengers], format_func=label)
+        p = people[pid]
+        car = next((r for r in result["routes"] if pid in r["pickup_order"]), None)
+        st.markdown(f"Needs to arrive between **{p['arrival_earliest']}** and **{p['arrival_latest']}**.")
+        if car:
+            st.success(f"Rides with {label(car['driver_id'])}.")
+        else:
+            st.warning(result["unmatched_reasons"][pid]["text"])
+        rows = []
+        for o in driver_options(data, p):
+            rows.append({"Driver": f"{o['driver']} ({o['driver_id']})", "Arrives": o["arrives"],
+                         "Detour for this passenger alone": f"{o['detour_alone_km']} km",
+                         "Limit": f"{o['limit_km']} km",
+                         "Result": explain(data, result, o["driver_id"], pid, past, str(day), take_turns)})
+        st.table(pd.DataFrame(rows).set_index("Driver"))
+    else:
+        st.info("At least one driver and one passenger must be travelling.")
+
+    with st.expander("How the arrangement is chosen"):
+        st.markdown("""
+Each rule only decides between arrangements that tie on every rule above it.
+
+1. **Hard rules, never broken:** seats, arrival window (both ends included), one car per passenger, maximum detour.
+2. **Most passengers carried.**
+3. **Lowest total detour** for drivers.
+4. **Least extra travel for passengers,** compared with going straight to the office.
+5. **People left out before,** based on confirmed days. ("Take turns" in the sidebar moves this above 3.)
+6. **Balance for drivers:** even out detours, then share passengers, including earlier days.
+7. **Neutral tie-break** based on the travel date, never on employee ID or file order.
+
+Every car then uses its shortest pickup route.
+""")
+
+with fairness:
+    st.markdown(f"Based on **{plural(past['days'], 'confirmed day')}** before {day:%d %b %Y}, plus this arrangement.")
+    km, riders, missed = (past.get(k, {}) for k in ("driver_detour_km", "driver_passengers", "passenger_missed"))
+    with st.container():
+        st.subheader("Drivers")
+        st.dataframe(pd.DataFrame([{
+            "Driver": label(r["driver_id"]), "Detour today (km)": r["detour_km"],
+            "Detour before (km)": km.get(r["driver_id"], 0), "Passengers today": len(r["pickup_order"]),
+            "Passengers before": riders.get(r["driver_id"], 0)} for r in result["routes"]]), hide_index=True)
+    with st.container():
+        st.subheader("Passengers left out")
+        out = [{"Passenger": label(p["id"]),
+                "Today": "Left out" if p["id"] in result["unmatched_passenger_ids"] else "Seated",
+                "Days left out before": missed.get(p["id"], 0)} for p in passengers
+               if missed.get(p["id"]) or p["id"] in result["unmatched_passenger_ids"]]
+        if out:
+            st.dataframe(pd.DataFrame(out), hide_index=True)
+        else:
+            st.write("Nobody has been left out.")
+    if history.path.exists():
+        sure = st.checkbox("I want to delete all confirmed days")
+        if st.button("Clear history", disabled=not sure):
+            history.clear()
+            st.rerun()
+
+with raw_tab:
+    if drivers:
+        st.subheader("Drivers")
+        st.dataframe(pd.DataFrame([{
+            "ID": e["id"], "Name": e["name"], "Area": e["locality"], "x": e["location"]["x"], "y": e["location"]["y"],
+            "Arrives": e["arrival_time"], "Seats": e["passenger_seats"], "Max detour (km)": e["max_detour_km"]}
+            for e in drivers]), hide_index=True)
+    if passengers:
+        st.subheader("Passengers")
+        st.dataframe(pd.DataFrame([{
+            "ID": e["id"], "Name": e["name"], "Area": e["locality"], "x": e["location"]["x"], "y": e["location"]["y"],
+            "Earliest": e["arrival_earliest"], "Latest": e["arrival_latest"]} for e in passengers]), hide_index=True)

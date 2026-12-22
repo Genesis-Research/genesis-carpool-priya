@@ -1,0 +1,82 @@
+{
+  "office": {
+    "x": 10,
+    "y": 10
+  },
+  "employees": [
+    {
+      "id": "D01",
+      "name": "Arun",
+      "locality": "Aundh",
+      "location": {
+        "x": 2,
+        "y": 2
+      },
+      "role": "driver",
+      "passenger_seats": 2,
+      "arrival_time": "09:00",
+      "max_detour_km": 8
+    },
+    {
+      "id": "D02",
+      "name": "Meera",
+      "locality": "Baner",
+      "location": {
+        "x": 5,
+        "y": 3
+      },
+      "role": "driver",
+      "passenger_seats": 2,
+      "arrival_time": "09:15",
+      "max_detour_km": 6
+    },
+    {
+      "id": "P01",
+      "name": "Priya",
+      "locality": "Aundh",
+      "location": {
+        "x": 3,
+        "y": 2
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:45",
+      "arrival_latest": "09:15"
+    },
+    {
+      "id": "P02",
+      "name": "Ravi",
+      "locality": "Pashan",
+      "location": {
+        "x": 4,
+        "y": 4
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:50",
+      "arrival_latest": "09:10"
+    },
+    {
+      "id": "P03",
+      "name": "Kavya",
+      "locality": "Baner",
+      "location": {
+        "x": 6,
+        "y": 3
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "09:30"
+    },
+    {
+      "id": "P04",
+      "name": "Sanjay",
+      "locality": "Kothrud",
+      "location": {
+        "x": 1,
+        "y": 8
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:20",
+      "arrival_latest": "09:45"
+    }
+  ]
+}
