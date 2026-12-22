@@ -1,0 +1,75 @@
+{
+  "name": "Cancel X moves P",
+  "office": {
+    "name": "Office",
+    "location": {
+      "x": 10,
+      "y": 10
+    }
+  },
+  "employees": [
+    {
+      "id": "A",
+      "name": "A",
+      "area": "Test",
+      "location": {
+        "x": 0,
+        "y": 9
+      },
+      "role": "driver",
+      "passenger_seats": 1,
+      "arrival_time": "09:30",
+      "max_detour_km": 4
+    },
+    {
+      "id": "B",
+      "name": "B",
+      "area": "Test",
+      "location": {
+        "x": 0,
+        "y": 10
+      },
+      "role": "driver",
+      "passenger_seats": 1,
+      "arrival_time": "09:15",
+      "max_detour_km": 4
+    },
+    {
+      "id": "X",
+      "name": "X",
+      "area": "Test",
+      "location": {
+        "x": 0,
+        "y": 11
+      },
+      "role": "driver",
+      "passenger_seats": 1,
+      "arrival_time": "09:30",
+      "max_detour_km": 4
+    },
+    {
+      "id": "P",
+      "name": "P",
+      "area": "Test",
+      "location": {
+        "x": 2,
+        "y": 9
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:15",
+      "arrival_latest": "09:30"
+    },
+    {
+      "id": "C",
+      "name": "C",
+      "area": "Test",
+      "location": {
+        "x": 4,
+        "y": 11
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:30",
+      "arrival_latest": "09:30"
+    }
+  ]
+}
