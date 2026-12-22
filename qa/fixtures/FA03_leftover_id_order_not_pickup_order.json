@@ -1,0 +1,49 @@
+{
+  "name": "FA03",
+  "office": {
+    "name": "Line office",
+    "location": {
+      "x": 10,
+      "y": 0
+    }
+  },
+  "employees": [
+    {
+      "id": "Z9",
+      "name": "Z9",
+      "area": "T",
+      "location": {
+        "x": 0,
+        "y": 0
+      },
+      "role": "driver",
+      "passenger_seats": 2,
+      "arrival_time": "09:00",
+      "max_detour_km": 0
+    },
+    {
+      "id": "B",
+      "name": "B",
+      "area": "T",
+      "location": {
+        "x": 8,
+        "y": 0
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    },
+    {
+      "id": "A",
+      "name": "A",
+      "area": "T",
+      "location": {
+        "x": 9,
+        "y": 0
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    }
+  ]
+}

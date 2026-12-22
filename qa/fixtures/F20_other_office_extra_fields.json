@@ -1,0 +1,40 @@
+{
+  "name": "F20",
+  "office": {
+    "name": "Elsewhere",
+    "location": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "version": 2,
+  "employees": [
+    {
+      "id": "D1",
+      "name": "D1",
+      "area": "T",
+      "location": {
+        "x": 5,
+        "y": 5
+      },
+      "role": "driver",
+      "passenger_seats": 1,
+      "arrival_time": "09:00",
+      "max_detour_km": 0,
+      "phone": "x"
+    },
+    {
+      "id": "P1",
+      "name": "P1",
+      "area": "T",
+      "location": {
+        "x": 2,
+        "y": 3
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30",
+      "phone": "y"
+    }
+  ]
+}

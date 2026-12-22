@@ -1,0 +1,123 @@
+{
+  "name": "F18",
+  "office": {
+    "name": "Test office",
+    "location": {
+      "x": 10,
+      "y": 10
+    }
+  },
+  "employees": [
+    {
+      "id": "D1",
+      "name": "D1",
+      "area": "T",
+      "location": {
+        "x": 4,
+        "y": 4
+      },
+      "role": "driver",
+      "passenger_seats": 2,
+      "arrival_time": "09:00",
+      "max_detour_km": 0
+    },
+    {
+      "id": "D2",
+      "name": "D2",
+      "area": "T",
+      "location": {
+        "x": 4,
+        "y": 4
+      },
+      "role": "driver",
+      "passenger_seats": 2,
+      "arrival_time": "09:00",
+      "max_detour_km": 0
+    },
+    {
+      "id": "D3",
+      "name": "D3",
+      "area": "T",
+      "location": {
+        "x": 4,
+        "y": 4
+      },
+      "role": "driver",
+      "passenger_seats": 2,
+      "arrival_time": "09:00",
+      "max_detour_km": 0
+    },
+    {
+      "id": "P1",
+      "name": "P1",
+      "area": "T",
+      "location": {
+        "x": 4,
+        "y": 4
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    },
+    {
+      "id": "P2",
+      "name": "P2",
+      "area": "T",
+      "location": {
+        "x": 4,
+        "y": 4
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    },
+    {
+      "id": "P3",
+      "name": "P3",
+      "area": "T",
+      "location": {
+        "x": 4,
+        "y": 4
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    },
+    {
+      "id": "P4",
+      "name": "P4",
+      "area": "T",
+      "location": {
+        "x": 4,
+        "y": 4
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    },
+    {
+      "id": "P5",
+      "name": "P5",
+      "area": "T",
+      "location": {
+        "x": 4,
+        "y": 4
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    },
+    {
+      "id": "P6",
+      "name": "P6",
+      "area": "T",
+      "location": {
+        "x": 4,
+        "y": 4
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    }
+  ]
+}

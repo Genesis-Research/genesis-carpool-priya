@@ -1,0 +1,61 @@
+{
+  "name": "FA07",
+  "office": {
+    "name": "Line office",
+    "location": {
+      "x": 10,
+      "y": 0
+    }
+  },
+  "employees": [
+    {
+      "id": "D1",
+      "name": "D1",
+      "area": "T",
+      "location": {
+        "x": 0,
+        "y": 0
+      },
+      "role": "driver",
+      "passenger_seats": 3,
+      "arrival_time": "09:00",
+      "max_detour_km": 0
+    },
+    {
+      "id": "P1",
+      "name": "P1",
+      "area": "T",
+      "location": {
+        "x": 7,
+        "y": 0
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    },
+    {
+      "id": "P2",
+      "name": "P2",
+      "area": "T",
+      "location": {
+        "x": 8,
+        "y": 0
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    },
+    {
+      "id": "P3",
+      "name": "P3",
+      "area": "T",
+      "location": {
+        "x": 9,
+        "y": 0
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    }
+  ]
+}

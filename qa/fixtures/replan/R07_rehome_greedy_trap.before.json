@@ -1,0 +1,20 @@
+{
+  "routes": [
+    {
+      "driver_id": "S",
+      "pickup_order": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "driver_id": "X",
+      "pickup_order": []
+    },
+    {
+      "driver_id": "Y",
+      "pickup_order": []
+    }
+  ],
+  "unmatched_passenger_ids": []
+}

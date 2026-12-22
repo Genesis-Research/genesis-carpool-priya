@@ -1,0 +1,36 @@
+{
+  "name": "F14",
+  "office": {
+    "name": "Test office",
+    "location": {
+      "x": 10,
+      "y": 10
+    }
+  },
+  "employees": [
+    {
+      "id": "P1",
+      "name": "P1",
+      "area": "T",
+      "location": {
+        "x": 5,
+        "y": 10
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    },
+    {
+      "id": "P2",
+      "name": "P2",
+      "area": "T",
+      "location": {
+        "x": 6,
+        "y": 10
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    }
+  ]
+}

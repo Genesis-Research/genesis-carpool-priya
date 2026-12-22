@@ -1,0 +1,87 @@
+{
+  "name": "R09",
+  "office": {
+    "name": "Test office",
+    "location": {
+      "x": 10,
+      "y": 10
+    }
+  },
+  "employees": [
+    {
+      "id": "S1",
+      "name": "S1",
+      "area": "T",
+      "location": {
+        "x": 0,
+        "y": 10
+      },
+      "role": "driver",
+      "passenger_seats": 1,
+      "arrival_time": "09:00",
+      "max_detour_km": 0
+    },
+    {
+      "id": "S2",
+      "name": "S2",
+      "area": "T",
+      "location": {
+        "x": 0,
+        "y": 10
+      },
+      "role": "driver",
+      "passenger_seats": 1,
+      "arrival_time": "09:00",
+      "max_detour_km": 0
+    },
+    {
+      "id": "D3",
+      "name": "D3",
+      "area": "T",
+      "location": {
+        "x": 0,
+        "y": 10
+      },
+      "role": "driver",
+      "passenger_seats": 3,
+      "arrival_time": "09:00",
+      "max_detour_km": 0
+    },
+    {
+      "id": "P1",
+      "name": "P1",
+      "area": "T",
+      "location": {
+        "x": 2,
+        "y": 10
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    },
+    {
+      "id": "P2",
+      "name": "P2",
+      "area": "T",
+      "location": {
+        "x": 4,
+        "y": 10
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    },
+    {
+      "id": "P3",
+      "name": "P3",
+      "area": "T",
+      "location": {
+        "x": 6,
+        "y": 10
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    }
+  ]
+}

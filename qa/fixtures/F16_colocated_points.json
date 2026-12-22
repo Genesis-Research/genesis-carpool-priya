@@ -1,0 +1,49 @@
+{
+  "name": "F16",
+  "office": {
+    "name": "Test office",
+    "location": {
+      "x": 10,
+      "y": 10
+    }
+  },
+  "employees": [
+    {
+      "id": "D1",
+      "name": "D1",
+      "area": "T",
+      "location": {
+        "x": 0,
+        "y": 10
+      },
+      "role": "driver",
+      "passenger_seats": 2,
+      "arrival_time": "09:00",
+      "max_detour_km": 0
+    },
+    {
+      "id": "P_AT_DRIVER_HOME",
+      "name": "P_AT_DRIVER_HOME",
+      "area": "T",
+      "location": {
+        "x": 0,
+        "y": 10
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    },
+    {
+      "id": "P_AT_OFFICE",
+      "name": "P_AT_OFFICE",
+      "area": "T",
+      "location": {
+        "x": 10,
+        "y": 10
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    }
+  ]
+}
