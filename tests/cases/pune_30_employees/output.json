@@ -1,0 +1,78 @@
+{
+  "routes": [
+    {
+      "driver_id": "D01",
+      "pickup_order": [
+        "P01",
+        "P02"
+      ]
+    },
+    {
+      "driver_id": "D02",
+      "pickup_order": [
+        "P05",
+        "P04",
+        "P03"
+      ]
+    },
+    {
+      "driver_id": "D03",
+      "pickup_order": [
+        "P08",
+        "P09"
+      ]
+    },
+    {
+      "driver_id": "D04",
+      "pickup_order": [
+        "P10",
+        "P11"
+      ]
+    },
+    {
+      "driver_id": "D05",
+      "pickup_order": [
+        "P13",
+        "P14"
+      ]
+    },
+    {
+      "driver_id": "D06",
+      "pickup_order": [
+        "P15",
+        "P16"
+      ]
+    },
+    {
+      "driver_id": "D07",
+      "pickup_order": [
+        "P18",
+        "P19",
+        "P22"
+      ]
+    },
+    {
+      "driver_id": "D08",
+      "pickup_order": [
+        "P20",
+        "P06"
+      ]
+    }
+  ],
+  "unmatched_passenger_ids": [
+    "P07",
+    "P12",
+    "P17",
+    "P21"
+  ],
+  "unmatched_reason_codes": {
+    "P07": "outcompeted",
+    "P12": "outcompeted",
+    "P17": "no_reachable_driver",
+    "P21": "no_reachable_driver"
+  },
+  "summary": {
+    "accommodated": 18,
+    "total_detour_km": 8
+  }
+}

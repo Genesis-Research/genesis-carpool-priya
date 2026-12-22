@@ -1,0 +1,51 @@
+{
+  "description": "A detour exactly at the driver's limit is allowed; anything longer is not.",
+  "travel_date": "2026-12-22",
+  "take_turns": false,
+  "office": {
+    "name": "Office",
+    "location": {
+      "x": 10,
+      "y": 10
+    }
+  },
+  "employees": [
+    {
+      "id": "D1",
+      "name": "D1",
+      "area": "Test",
+      "location": {
+        "x": 4,
+        "y": 10
+      },
+      "role": "driver",
+      "passenger_seats": 3,
+      "arrival_time": "09:30",
+      "max_detour_km": 2
+    },
+    {
+      "id": "AT_LIMIT",
+      "name": "AT_LIMIT",
+      "area": "Test",
+      "location": {
+        "x": 6,
+        "y": 11
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "OVER",
+      "name": "OVER",
+      "area": "Test",
+      "location": {
+        "x": 7,
+        "y": 12
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    }
+  ]
+}

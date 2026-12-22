@@ -1,0 +1,56 @@
+{
+  "description": "One seat, two people. Default mode picks the least detour, even though FAR missed 3 earlier days.",
+  "travel_date": "2026-12-22",
+  "take_turns": false,
+  "history": {
+    "passenger_missed": {
+      "FAR": 3
+    }
+  },
+  "office": {
+    "name": "Office",
+    "location": {
+      "x": 10,
+      "y": 10
+    }
+  },
+  "employees": [
+    {
+      "id": "D1",
+      "name": "D1",
+      "area": "Test",
+      "location": {
+        "x": 4,
+        "y": 10
+      },
+      "role": "driver",
+      "passenger_seats": 1,
+      "arrival_time": "09:30",
+      "max_detour_km": 2
+    },
+    {
+      "id": "NEAR",
+      "name": "NEAR",
+      "area": "Test",
+      "location": {
+        "x": 6,
+        "y": 10
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "FAR",
+      "name": "FAR",
+      "area": "Test",
+      "location": {
+        "x": 8,
+        "y": 11
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    }
+  ]
+}

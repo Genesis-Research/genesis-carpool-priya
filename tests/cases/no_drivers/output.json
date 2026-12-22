@@ -1,0 +1,15 @@
+{
+  "routes": [],
+  "unmatched_passenger_ids": [
+    "P1",
+    "P2"
+  ],
+  "unmatched_reason_codes": {
+    "P1": "no_driver_in_window",
+    "P2": "no_driver_in_window"
+  },
+  "summary": {
+    "accommodated": 0,
+    "total_detour_km": 0
+  }
+}

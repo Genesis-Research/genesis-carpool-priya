@@ -1,0 +1,38 @@
+{
+  "description": "Nobody is driving, so every passenger is reported as unmatched.",
+  "travel_date": "2026-12-22",
+  "take_turns": false,
+  "office": {
+    "name": "Office",
+    "location": {
+      "x": 10,
+      "y": 10
+    }
+  },
+  "employees": [
+    {
+      "id": "P1",
+      "name": "P1",
+      "area": "Test",
+      "location": {
+        "x": 6,
+        "y": 10
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P2",
+      "name": "P2",
+      "area": "Test",
+      "location": {
+        "x": 8,
+        "y": 11
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    }
+  ]
+}

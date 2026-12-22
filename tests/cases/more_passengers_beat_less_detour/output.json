@@ -1,0 +1,17 @@
+{
+  "routes": [
+    {
+      "driver_id": "D1",
+      "pickup_order": [
+        "ON_ROUTE",
+        "OFF_ROUTE"
+      ]
+    }
+  ],
+  "unmatched_passenger_ids": [],
+  "unmatched_reason_codes": {},
+  "summary": {
+    "accommodated": 2,
+    "total_detour_km": 4
+  }
+}

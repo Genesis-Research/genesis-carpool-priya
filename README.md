@@ -53,6 +53,19 @@ For each driver the engine lists every passenger group that passes the hard rule
 Integer programming (SciPy's HiGHS solver) then picks one group per driver, optimising the rules in order.
 This is exact, unlike the earlier greedy version.
 
+## Test cases as JSON
+
+Each folder in `tests/cases/` is one test: `input.json` goes in, `output.json` is the expected result.
+To add one, create a folder with both files; `python -m pytest tests/test_cases.py` picks it up.
+
+- `input.json`: `description`, `travel_date`, `take_turns` and optional `history`, plus the usual `office` and
+  `employees`. The app can also open it with **Upload a file**, but it reads only the office and employees:
+  set the date and the take-turns option in the sidebar. `history` is used by the tests only.
+- `output.json`: `routes` with passengers in pickup order, `unmatched_passenger_ids`, a reason code for each
+  unmatched passenger, and a `summary` with passengers carried and total detour.
+
+Work out `output.json` from the rules, not by copying what the engine returns.
+
 ## Limits
 
 - Distances are Manhattan distances on the dataset's grid, not real roads.

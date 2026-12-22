@@ -1,0 +1,63 @@
+{
+  "description": "Arriving exactly at the start or end of a window is on time; one minute outside is not.",
+  "travel_date": "2026-12-22",
+  "take_turns": false,
+  "office": {
+    "name": "Office",
+    "location": {
+      "x": 10,
+      "y": 10
+    }
+  },
+  "employees": [
+    {
+      "id": "D1",
+      "name": "D1",
+      "area": "Test",
+      "location": {
+        "x": 4,
+        "y": 10
+      },
+      "role": "driver",
+      "passenger_seats": 3,
+      "arrival_time": "09:30",
+      "max_detour_km": 0
+    },
+    {
+      "id": "STARTS",
+      "name": "STARTS",
+      "area": "Test",
+      "location": {
+        "x": 6,
+        "y": 10
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:30",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "ENDS",
+      "name": "ENDS",
+      "area": "Test",
+      "location": {
+        "x": 8,
+        "y": 10
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "09:30"
+    },
+    {
+      "id": "LATE",
+      "name": "LATE",
+      "area": "Test",
+      "location": {
+        "x": 7,
+        "y": 10
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:31",
+      "arrival_latest": "10:00"
+    }
+  ]
+}

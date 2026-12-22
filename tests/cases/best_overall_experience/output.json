@@ -1,0 +1,20 @@
+{
+  "routes": [
+    {
+      "driver_id": "D1",
+      "pickup_order": [
+        "NEAR"
+      ]
+    }
+  ],
+  "unmatched_passenger_ids": [
+    "FAR"
+  ],
+  "unmatched_reason_codes": {
+    "FAR": "outcompeted"
+  },
+  "summary": {
+    "accommodated": 1,
+    "total_detour_km": 0
+  }
+}
