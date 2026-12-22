@@ -1,0 +1,62 @@
+{
+  "name": "F12",
+  "office": {
+    "name": "Test office",
+    "location": {
+      "x": 10,
+      "y": 10
+    }
+  },
+  "employees": [
+    {
+      "id": "D2",
+      "name": "D2",
+      "area": "T",
+      "location": {
+        "x": 0,
+        "y": 11
+      },
+      "role": "driver",
+      "passenger_seats": 1,
+      "arrival_time": "09:00",
+      "max_detour_km": 2
+    },
+    {
+      "id": "D1",
+      "name": "D1",
+      "area": "T",
+      "location": {
+        "x": 0,
+        "y": 10
+      },
+      "role": "driver",
+      "passenger_seats": 1,
+      "arrival_time": "09:00",
+      "max_detour_km": 2
+    },
+    {
+      "id": "P_SHARED",
+      "name": "P_SHARED",
+      "area": "T",
+      "location": {
+        "x": 5,
+        "y": 10
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    },
+    {
+      "id": "P_ONLY",
+      "name": "P_ONLY",
+      "area": "T",
+      "location": {
+        "x": 3,
+        "y": 12
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    }
+  ]
+}

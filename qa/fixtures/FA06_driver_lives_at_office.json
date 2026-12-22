@@ -1,0 +1,25 @@
+{
+  "name": "FA06",
+  "office": {
+    "name": "Line office",
+    "location": {
+      "x": 10,
+      "y": 0
+    }
+  },
+  "employees": [
+    {
+      "id": "D1",
+      "name": "D1",
+      "area": "T",
+      "location": {
+        "x": 10,
+        "y": 0
+      },
+      "role": "driver",
+      "passenger_seats": 1,
+      "arrival_time": "09:00",
+      "max_detour_km": 0
+    }
+  ]
+}

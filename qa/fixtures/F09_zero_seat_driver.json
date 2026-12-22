@@ -1,0 +1,37 @@
+{
+  "name": "F09",
+  "office": {
+    "name": "Test office",
+    "location": {
+      "x": 10,
+      "y": 10
+    }
+  },
+  "employees": [
+    {
+      "id": "D1",
+      "name": "D1",
+      "area": "T",
+      "location": {
+        "x": 0,
+        "y": 10
+      },
+      "role": "driver",
+      "passenger_seats": 0,
+      "arrival_time": "09:00",
+      "max_detour_km": 10
+    },
+    {
+      "id": "P1",
+      "name": "P1",
+      "area": "T",
+      "location": {
+        "x": 5,
+        "y": 10
+      },
+      "role": "passenger",
+      "arrival_earliest": "08:30",
+      "arrival_latest": "09:30"
+    }
+  ]
+}
