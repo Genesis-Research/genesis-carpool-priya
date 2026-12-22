@@ -97,7 +97,7 @@ def validate(dataset, result):
         # Optional extra fields: if the app reports numbers, they must be right.
         if "detour_km" in r and r["detour_km"] != det:
             errors.append(f"{did}: reported detour_km {r['detour_km']} but actual is {det}")
-        for key in ("route_km", "total_distance_km", "distance_km"):
+        for key in ("route_km", "route_distance_km", "total_distance_km", "distance_km"):
             if key in r and r[key] != route_length(office, d, valid_pax):
                 errors.append(f"{did}: reported {key} {r[key]} but actual is {route_length(office, d, valid_pax)}")
 

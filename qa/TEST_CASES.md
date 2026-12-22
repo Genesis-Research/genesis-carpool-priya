@@ -293,6 +293,28 @@ Automated in `qa/test_replan.py`. QA's own checker is proven by tests that feed 
 
 **Wrong implementations the QA checker is proven to catch** (`test_validator.Fares`): whole trip split equally regardless of who was on board, rounding that loses a paisa, leftovers in pickup/driver-first order, rupee floats instead of int paise, an unmatched passenger charged, a wrong total, and stale fares after a re-home.
 
+## 3H. Test run against the app (22 Dec 2026, branch `qa/test-suite`, app commit `ab32a94`)
+
+Run via `qa/app_adapter.py`, which calls the app's own `generate_carpools`, `cancel_driver` and `route_fares`. **59 of 60 pass, 1 defect.**
+
+| Area | Result |
+|---|---|
+| Daily plan, main data | ✅ **Optimal**: 18 matched, 8 km detour, 0 rule violations. (A different but equally good plan from QA's: P07 unmatched instead of P14) |
+| Fares, main data | ✅ Every route exact to the paisa. Total ₹656.00 |
+| Edge cases F01–F22, fares FA01–FA08 | ✅ All pass, including leftover paise by ID order and zero-distance legs |
+| Determinism, shuffled input, 300 employees (5.3 s), missing file | ✅ |
+| D02 cancelled (customer demo) | ✅ 15 matched. P03, P04, P05 unmatched. No other car changes. D02 has no route |
+| Cancel D02 then D08; each driver cancelled in turn; passenger ID rejected | ✅ |
+| Re-plan fixtures R01–R12 (reorder to fit, greedy trap, limits) | ✅ |
+| **R13: vacant seat, stranded passenger doesn't fit** | ❌ **DEFECT** (below) |
+
+**DEFECT QA-01: freed seat given to a previously unmatched passenger** (Severity: Medium. Breaks the Product decision in AC28.)
+- **Steps:** `qa/fixtures/replan/R13_*`. Driver S carries P1, D2 is empty, P_WAIT was unmatched. Cancel S.
+- **Expected:** P1 can't fit D2 (detour 8 > 0), so the seat **stays empty**. P1 and P_WAIT are both unmatched.
+- **Actual:** D2 picks up **P_WAIT**.
+- **Cause:** `cancellation.py` ranks "cancelled driver's passengers come before people who had no seat anyway" as a *goal* (preference). The decision needs it to be a *rule*: in the re-plan, only seated or displaced passengers are eligible.
+- **Main data:** not triggered on the supplied dataset (no cancellation frees a seat that a previously unmatched passenger fits), so the D02 demo is unaffected.
+
 ## 4. How to run
 
 ```bash
@@ -316,6 +338,11 @@ python3 qa/oracle.py qa/fixtures/F12_greedy_trap.json
 # 5. Sick driver: validate the app's re-plan (export before and after)
 python3 qa/validate_replan.py employees.json before.json after.json D08 [--policy keep_car|keep_ride|full]
 python3 qa/oracle.py employees.json --previous before.json --sick D08   # best possible re-plan
+
+# 5b. Against THIS app (Streamlit; adapter calls its engine directly, needs requirements.txt installed)
+CARPOOL_CMD="python3 qa/app_adapter.py {input}" \
+CARPOOL_REPLAN_CMD="python3 qa/app_adapter.py {input} --previous {previous} --sick {sick}" \
+python3 -m unittest discover -s qa -v
 
 # 6. Sick driver black-box tests: app gets the dataset, the previous plan and the cancelled IDs.
 #    {sick} is ALL drivers cancelled so far (e.g. "D02,D08" for a second cancellation).
