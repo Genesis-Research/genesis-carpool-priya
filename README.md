@@ -65,7 +65,9 @@ same, and these goals come before the usual order:
 3. As many people as possible stay in their current car.
 4. The cancelled driver's passengers come before people who had no seat anyway.
 
-Protecting seats can mean carrying fewer people than rebuilding the whole plan would.
+For example, choose **Kavya (D08)** in the Pune dataset for 22 December 2026. Passengers on time go from 18 to 16: Riya
+and Avni lose their seats, and nobody else is affected. Rebuilding the whole plan could carry 17, but only by taking
+Diya's seat, so the app does not do that.
 
 If the day was already confirmed, approving also updates its saved record, and undoing restores it. Approved
 cancellations last only while the browser session is open; `history.json` stores totals, not the plan itself.
@@ -94,9 +96,9 @@ This is exact, unlike the earlier greedy version.
 Each folder in `tests/cases/` is one test: `input.json` goes in, `output.json` is the expected result.
 To add one, create a folder with both files; `python -m pytest tests/test_cases.py` picks it up.
 
-- `input.json`: `description`, `travel_date`, `take_turns` and optional `history`, plus the usual `office` and
-  `employees`. The app can also open it with **Upload a file**, but it reads only the office and employees:
-  set the date and the take-turns option in the sidebar. `history` is used by the tests only.
+- `input.json`: `description`, `travel_date`, `take_turns`, optional `history` and optional `cancelled_driver_ids`
+  (drivers who cancel after the plan is made, in order), plus the usual `office` and `employees`. The app can also open it with **Upload a file**, but it reads only the office and employees:
+  set the date and the take-turns option in the sidebar. `history` and `cancelled_driver_ids` are used by the tests only.
 - `output.json`: `routes` with passengers in pickup order, `unmatched_passenger_ids`, a reason code for each
   unmatched passenger, and a `summary` with passengers carried and total detour. A route may also have `fares_paise`.
 

@@ -83,21 +83,21 @@ def saved(app):
 
 
 def test_cancel_is_previewed_then_applied_then_undone(app):
-    pick_cancelled(app, "D02")
-    assert "18 → 15" in text(app) and "Ananya (P04), was with Meera" in text(app)
+    pick_cancelled(app, "D08")
+    assert "18 → 16" in text(app) and "Riya (P06), was with Kavya" in text(app)
     assert app.metric[0].value == "18 of 22"  # not applied yet
 
-    press(app, "Approve plan without Meera")
-    assert app.metric[0].value == "15 of 22"
+    press(app, "Approve plan without Kavya")
+    assert app.metric[0].value == "16 of 22"
     assert app.metric[3].value == "7 of 7"
     assert ":red[**Cancelled**]" in text(app)
-    assert "Was riding with Meera, who cancelled." in text(app)
+    assert "Was riding with Kavya, who cancelled." in text(app)
     assert not (app.folder / "history.json").exists()  # the day was never confirmed
-    ok(next(s for s in app.selectbox if s.label == "Passenger").set_value("P03").run())
+    ok(next(s for s in app.selectbox if s.label == "Passenger").set_value("P06").run())
     ok(app.toggle[0].set_value(True).run())
 
-    pick_cancelled(app, "D08")
-    press(app, "Approve plan without Kavya")
+    pick_cancelled(app, "D02")
+    press(app, "Approve plan without Meera")
     assert app.metric[3].value == "6 of 6"
     press(app, "Undo all cancellations")
     assert app.metric[0].value == "18 of 22"
@@ -105,33 +105,33 @@ def test_cancel_is_previewed_then_applied_then_undone(app):
 
 def test_cancel_updates_a_day_that_was_already_confirmed(app):
     press(app, "Confirm")
-    assert "D02:Meera" in saved(app)["drivers"]
-    pick_cancelled(app, "D02")
-    assert "D02:Meera" in saved(app)["drivers"]  # a preview saves nothing
-    press(app, "Approve plan without Meera")
-    assert "D02:Meera" not in saved(app)["drivers"]
-    assert "P04:Ananya" in saved(app)["unmatched"]
+    assert "D08:Kavya" in saved(app)["drivers"]
+    pick_cancelled(app, "D08")
+    assert "D08:Kavya" in saved(app)["drivers"]  # a preview saves nothing
+    press(app, "Approve plan without Kavya")
+    assert "D08:Kavya" not in saved(app)["drivers"]
+    assert "P06:Riya" in saved(app)["unmatched"]
     press(app, "Undo all cancellations")
-    assert "D02:Meera" in saved(app)["drivers"]
+    assert "D08:Kavya" in saved(app)["drivers"]
 
 
 def test_cancel_leaves_a_day_saved_with_other_inputs_alone(app):
     press(app, "Confirm")
     before = saved(app)
     ok(app.multiselect[0].set_value(["D01"]).run())
-    pick_cancelled(app, "D02")
-    press(app, "Approve plan without Meera")
+    pick_cancelled(app, "D08")
+    press(app, "Approve plan without Kavya")
     assert saved(app) == before
     assert "different inputs" in app.success[0].value
 
 
 def test_changing_inputs_after_a_cancellation_warns(app):
-    pick_cancelled(app, "D02")
-    press(app, "Approve plan without Meera")
+    pick_cancelled(app, "D08")
+    press(app, "Approve plan without Kavya")
     ok(app.multiselect[0].set_value(["P01"]).run())
     assert "not applied here" in app.warning[0].value
     ok(app.multiselect[0].set_value([]).run())
-    assert app.metric[0].value == "15 of 22"
+    assert app.metric[0].value == "16 of 22"
 
 
 def test_costs_are_shown_for_everyone(app):
@@ -142,12 +142,12 @@ def test_costs_are_shown_for_everyone(app):
     assert paise(table) == 65600
     assert set(table[table["Car"] == "Unmatched"]["Pays"]) == {"₹0.00"}
 
-    pick_cancelled(app, "D02")
-    press(app, "Approve plan without Meera")
+    pick_cancelled(app, "D08")
+    press(app, "Approve plan without Kavya")
     table = next(d.value for d in app.dataframe if "Pays" in d.value)
     assert len(table) == 30
-    assert table[table["Person"] == "Meera (D02)"]["Pays"].tolist() == ["₹0.00"]
-    assert paise(table) == 53600  # Meera's 15 km route is gone
+    assert table[table["Person"] == "Kavya (D08)"]["Pays"].tolist() == ["₹0.00"]
+    assert paise(table) == 60000  # Kavya's 7 km route is gone
 
 
 def test_no_drivers_means_no_costs(app):
