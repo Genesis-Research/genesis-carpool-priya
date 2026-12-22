@@ -12,7 +12,7 @@ ROOT = Path(__file__).parent.parent
 @pytest.fixture
 def app(tmp_path):
     # Work on a copy so tests never touch the real history.json.
-    for name in ("app.py", "matcher.py", "cancellation.py", "dataset.py", "history.py", "employees.json", "sample_employees.json"):
+    for name in ("app.py", "matcher.py", "cancellation.py", "fares.py", "dataset.py", "history.py", "employees.json", "sample_employees.json"):
         shutil.copy(ROOT / name, tmp_path)
     at = AppTest.from_file(str(tmp_path / "app.py"), default_timeout=60).run()
     at.folder = tmp_path
@@ -132,3 +132,24 @@ def test_changing_inputs_after_a_cancellation_warns(app):
     assert "not applied here" in app.warning[0].value
     ok(app.multiselect[0].set_value([]).run())
     assert app.metric[0].value == "15 of 22"
+
+
+def test_costs_are_shown_for_everyone(app):
+    assert app.metric[4].value == "₹656.00"  # 82 km at ₹8
+    table = next(d.value for d in app.dataframe if "Pays" in d.value)
+    assert len(table) == 30
+    paise = lambda t: sum(round(float(v.strip("₹").replace(",", "")) * 100) for v in t["Pays"])
+    assert paise(table) == 65600
+    assert set(table[table["Car"] == "Unmatched"]["Pays"]) == {"₹0.00"}
+
+    pick_cancelled(app, "D02")
+    press(app, "Approve plan without Meera")
+    table = next(d.value for d in app.dataframe if "Pays" in d.value)
+    assert len(table) == 30
+    assert table[table["Person"] == "Meera (D02)"]["Pays"].tolist() == ["₹0.00"]
+    assert paise(table) == 53600  # Meera's 15 km route is gone
+
+
+def test_no_drivers_means_no_costs(app):
+    ok(app.multiselect[0].set_value([f"D0{i}" for i in range(1, 9)]).run())
+    assert app.metric[4].value == "₹0.00"

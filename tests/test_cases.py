@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from dataset import normalize_dataset, validate_dataset
+from fares import route_fares
 from matcher import generate_carpools
 from test_matcher import check_hard_rules
 
@@ -24,6 +25,11 @@ def test_case(folder):
     result = generate_carpools(data, given.get("history"), given["travel_date"], given["take_turns"])
 
     check_hard_rules(data, result)
+    # fares_paise is optional in output.json, so it is checked only where given.
+    fares = {r["driver_id"]: route_fares(data, r) for r in result["routes"]}
+    for route in expected["routes"]:
+        if "fares_paise" in route:
+            assert route.pop("fares_paise") == fares[route["driver_id"]]
     assert {
         "routes": [{k: r[k] for k in ("driver_id", "pickup_order")} for r in result["routes"]],
         "unmatched_passenger_ids": result["unmatched_passenger_ids"],

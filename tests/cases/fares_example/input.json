@@ -1,0 +1,39 @@
+{
+  "description": "The example from the brief: D1 pays ₹60, P1 pays ₹20, total ₹80.",
+  "travel_date": "2026-12-22",
+  "take_turns": false,
+  "office": {
+    "name": "Office",
+    "location": {
+      "x": 10,
+      "y": 0
+    }
+  },
+  "employees": [
+    {
+      "id": "D1",
+      "name": "D1",
+      "area": "Test",
+      "location": {
+        "x": 0,
+        "y": 0
+      },
+      "role": "driver",
+      "passenger_seats": 3,
+      "arrival_time": "09:30",
+      "max_detour_km": 0
+    },
+    {
+      "id": "P1",
+      "name": "P1",
+      "area": "Test",
+      "location": {
+        "x": 5,
+        "y": 0
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    }
+  ]
+}

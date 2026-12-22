@@ -1,0 +1,26 @@
+{
+  "routes": [
+    {
+      "driver_id": "D1",
+      "pickup_order": [
+        "P1",
+        "P2"
+      ],
+      "fares_paise": {
+        "D1": 4667,
+        "P1": 2267,
+        "P2": 1066
+      }
+    }
+  ],
+  "unmatched_passenger_ids": [
+    "LATE"
+  ],
+  "unmatched_reason_codes": {
+    "LATE": "no_driver_in_window"
+  },
+  "summary": {
+    "accommodated": 2,
+    "total_detour_km": 0
+  }
+}

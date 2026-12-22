@@ -24,6 +24,7 @@ Tests: `pip install -r requirements-dev.txt`, then `python -m pytest`.
 | --- | --- |
 | `matcher.py` | Matching engine and explanations |
 | `cancellation.py` | Add-on: updates a plan when a driver cancels |
+| `fares.py` | Add-on: shares each car's running cost |
 | `dataset.py` | Reads and validates the employee JSON |
 | `history.py` | Saves confirmed days to `history.json` |
 | `app.py` | Streamlit interface |
@@ -70,6 +71,18 @@ If the day was already confirmed, approving also updates its saved record, and u
 cancellations last only while the browser session is open; `history.json` stores totals, not the plan itself.
 Normal daily matching is unaffected.
 
+## Sharing the cost
+
+Every kilometre costs ₹8. Each leg of a route is split equally between the people in the car on that leg, including the
+driver, so passengers start paying only when they are picked up. A driver travelling alone pays for the whole route.
+Unmatched passengers and cancelled drivers pay nothing. Costs never affect who is matched with whom.
+
+Amounts are kept in whole paise. If a leg does not divide evenly, the leftover paise go one each to the lowest employee
+IDs in that car, compared as text (so `P10` comes before `P2`; IDs of equal length such as `P02` sort as expected).
+Contributions always add up exactly to the car's cost.
+
+The app shows this on the **Cars** and **Costs** tabs, and the JSON download has `fares_paise` for each route.
+
 ## How it works
 
 For each driver the engine lists every passenger group that passes the hard rules, with its best route.
@@ -85,7 +98,7 @@ To add one, create a folder with both files; `python -m pytest tests/test_cases.
   `employees`. The app can also open it with **Upload a file**, but it reads only the office and employees:
   set the date and the take-turns option in the sidebar. `history` is used by the tests only.
 - `output.json`: `routes` with passengers in pickup order, `unmatched_passenger_ids`, a reason code for each
-  unmatched passenger, and a `summary` with passengers carried and total detour.
+  unmatched passenger, and a `summary` with passengers carried and total detour. A route may also have `fares_paise`.
 
 Work out `output.json` from the rules, not by copying what the engine returns.
 

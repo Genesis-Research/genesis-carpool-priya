@@ -11,6 +11,7 @@ import streamlit as st
 from cancellation import (cancel_driver, compare_plans, improvements_after_cancel, why_not_after_cancel,
                           without_drivers)
 from dataset import normalize_dataset, validate_dataset
+from fares import PAISE_PER_KM, route_fares, route_legs, rupees
 from history import History
 from matcher import MatchingError, driver_options, generate_carpools, improvements, split_roles, why_not
 
@@ -225,6 +226,7 @@ if "notice" in st.session_state:
 # ------------------------------------------------------------------ results
 
 summary = result["summary"]
+fares = {r["driver_id"]: route_fares(data, r) for r in result["routes"]}
 a, b, c, d = st.columns(4)
 a.metric("Passengers on time", f"{summary['accommodated']} of {summary['passengers']}")
 b.metric("Total detour", f"{summary['total_detour_km']} km")
@@ -232,7 +234,9 @@ c.metric("Extra travel per passenger", f"{summary['extra_km'] / max(summary['acc
          help="How much further a passenger travels on average than going straight to the office.")
 d.metric("Drivers with passengers", f"{sum(bool(r['pickup_order']) for r in result['routes'])} of {summary['drivers']}")
 
-cars, map_tab, why, fairness, raw_tab = st.tabs(["Cars", "Map", "Why this result?", "Fairness", "Employee data"])
+
+cars, map_tab, costs, why, fairness, raw_tab = st.tabs(
+    ["Cars", "Map", "Costs", "Why this result?", "Fairness", "Employee data"])
 
 with cars:
     if not drivers:
@@ -270,6 +274,9 @@ with cars:
             st.markdown(" → ".join(stops + ["**Office**"]) if stops else "Drives alone, straight to the office")
             st.caption(f"Arrives {r['arrival_time']} · {len(stops)} of {plural(r['available_seats'], 'seat')} used · "
                        f"{r['route_distance_km']} km route · detour {r['detour_km']} of {r['max_detour_km']} km allowed")
+            share = fares[r["driver_id"]]
+            st.markdown(f"**Cost {rupees(sum(share.values()))}** · " + " · ".join(
+                f"{people[p]['name']} {rupees(paise)}" for p, paise in share.items()))
 
     for i, did in enumerate(result.get("cancelled_driver_ids", []), len(result["routes"])):
         with columns[i % 2].container(border=True):
@@ -296,7 +303,8 @@ with cars:
     left, right = st.columns(2)
     left.download_button(
         "Download arrangement (JSON)",
-        json.dumps({"routes": [{"driver_id": r["driver_id"], "pickup_order": r["pickup_order"]}
+        json.dumps({"routes": [{"driver_id": r["driver_id"], "pickup_order": r["pickup_order"],
+                                "fares_paise": fares[r["driver_id"]]}
                                for r in result["routes"]],
                     "unmatched_passenger_ids": result["unmatched_passenger_ids"],
                     **({"cancelled_driver_ids": result["cancelled_driver_ids"]} if entry else {})}, indent=2),
@@ -314,6 +322,34 @@ with map_tab:
                         format_func=lambda x: "All cars" if x is None else label(x))
     st.altair_chart(draw_map(data, result, pick))
     st.caption("Grid coordinates, not real roads. Numbers show pickup order; grey crosses are unmatched passengers.")
+
+with costs:
+    st.metric("Total running cost", rupees(sum(sum(f.values()) for f in fares.values())),
+              help="Every car's full route, including cars where the driver travels alone.")
+    st.markdown(f"Every kilometre costs **{rupees(PAISE_PER_KM)}**. Each leg is split equally between the people in the "
+                "car on that leg, including the driver. Passengers start paying when they are picked up.")
+    rows = [{"Person": label(p), "Role": "Driver" if p == did else "Passenger", "Car": names[did], "Pays": rupees(paise)}
+            for did, share in fares.items() for p, paise in share.items()]
+    rows += [{"Person": label(p), "Role": "Passenger", "Car": "Unmatched", "Pays": rupees(0)}
+             for p in result["unmatched_passenger_ids"]]
+    rows += [{"Person": label(p), "Role": "Driver", "Car": "Cancelled", "Pays": rupees(0)}
+             for p in result.get("cancelled_driver_ids", [])]
+    if fares:
+        did = st.selectbox("Show how a car's cost is split", list(fares), format_func=label)
+        route = next(r for r in result["routes"] if r["driver_id"] == did)
+        def place(pid):
+            return "Office" if pid is None else names[pid]
+        st.table(pd.DataFrame([{
+            "Leg": f"{place(leg['from'])} → {place(leg['to'])}", "Distance": f"{leg['km']} km",
+            "Cost": rupees(leg["cost_paise"]),
+            "Split": ", ".join(f"{names[p]} {rupees(leg['shares_paise'][p])}"
+                               for p in fares[did] if p in leg["shares_paise"])}
+            for leg in route_legs(data, route)]).set_index("Leg"))
+        st.markdown(f"**Total for this car: {rupees(sum(fares[did].values()))}**")
+    st.subheader("What everyone pays")
+    if rows:
+        st.dataframe(pd.DataFrame(rows), hide_index=True)
+    st.caption("When a leg does not divide evenly, the leftover paise go one each to the lowest employee IDs.")
 
 with why:
     if passengers and drivers:

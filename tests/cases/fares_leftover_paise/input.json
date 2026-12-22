@@ -1,0 +1,63 @@
+{
+  "description": "The last leg (₹32 between three) leaves 2 paise, which go to D1 and P1. LATE is unmatched and pays nothing.",
+  "travel_date": "2026-12-22",
+  "take_turns": false,
+  "office": {
+    "name": "Office",
+    "location": {
+      "x": 10,
+      "y": 0
+    }
+  },
+  "employees": [
+    {
+      "id": "D1",
+      "name": "D1",
+      "area": "Test",
+      "location": {
+        "x": 0,
+        "y": 0
+      },
+      "role": "driver",
+      "passenger_seats": 3,
+      "arrival_time": "09:30",
+      "max_detour_km": 0
+    },
+    {
+      "id": "P1",
+      "name": "P1",
+      "area": "Test",
+      "location": {
+        "x": 3,
+        "y": 0
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "P2",
+      "name": "P2",
+      "area": "Test",
+      "location": {
+        "x": 6,
+        "y": 0
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:00",
+      "arrival_latest": "10:00"
+    },
+    {
+      "id": "LATE",
+      "name": "LATE",
+      "area": "Test",
+      "location": {
+        "x": 5,
+        "y": 0
+      },
+      "role": "passenger",
+      "arrival_earliest": "09:31",
+      "arrival_latest": "10:00"
+    }
+  ]
+}
